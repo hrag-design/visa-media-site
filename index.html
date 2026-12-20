@@ -453,7 +453,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  if(!still)setInterval(()=>{i=(i+1)%subs.length;sub.innerHTML=subs[i][1];sub.dir=subs[i][0]==='AR'?'rtl':'ltr';langs.forEach((b,k)=>b.classList.toggle('on',k===i))},3200);
  const f=document.getElementById('f'),ok=document.getElementById('ok');
  // Google Apps Script web app URL (see gmail-form.gs). Empty = form not connected yet.
- const FORM_URL='';
+ const FORM_URL='https://script.google.com/macros/s/AKfycbwN_uP6ejUxw6xUuVL3dvjAfjBlXQeFdAyL5wfzrBYPu52mn7GxBzdKlCg2zFzEPaHEJQ/exec';
  const sb=document.getElementById('sb');
  f.addEventListener('submit',async e=>{
   e.preventDefault();
