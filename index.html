@@ -452,6 +452,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!still)setInterval(()=>{i=(i+1)%subs.length;sub.innerHTML=subs[i][1];sub.dir=subs[i][0]==='AR'?'rtl':'ltr';langs.forEach((b,k)=>b.classList.toggle('on',k===i))},3200);
  const f=document.getElementById('f'),ok=document.getElementById('ok');
+ // Google Apps Script web app URL (see gmail-form.gs). Empty = form not connected yet.
+ const FORM_URL='';
  const sb=document.getElementById('sb');
  f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -460,7 +462,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   const data=Object.fromEntries(new FormData(f));
   sb.disabled=true;ok.textContent='Sending...';
   try{
-   const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+   if(!FORM_URL)throw {server:'The form is not connected yet.'};
+   const r=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams(data)});
    const j=await r.json().catch(()=>({}));
    if(!r.ok||!j.ok)throw {server:j.error};
    f.reset();ok.textContent='Thanks, '+n+'. We will reply within one working day.';

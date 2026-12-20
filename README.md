@@ -1,28 +1,24 @@
 # Visa Media website
 
-Files:
-- index.html: the whole site
-- favicon.svg: the round logo mark
-- api/contact.js: a small function that emails each contact form to your Gmail (no form service)
-- package.json: tells the host to install nodemailer, the email library the function uses
+A static site (index.html + favicon.svg) hosted on GitHub Pages, like the portfolio.
+The contact form emails your Gmail through a small Google Apps Script (gmail-form.gs). No form service, no server.
 
-## One-time setup (about 15 minutes)
+## 1. Put the site online (GitHub Pages)
+1. On GitHub, open this repo > Settings > Pages.
+2. Under "Build and deployment", pick Source: Deploy from a branch, Branch: main, folder / (root). Save.
+   - If GitHub says Pages needs a paid plan for private repos: Settings > General > Danger Zone > Change visibility > Public. The code has no passwords in it.
+3. In the same Pages screen, type your domain under "Custom domain" and save. Tick "Enforce HTTPS" once it becomes available.
+4. At your domain registrar, set these DNS records:
+   - A records for @ : 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - CNAME for www : hrag-design.github.io
+   DNS can take up to a few hours.
 
-1. Gmail app password
-   - Turn on 2-Step Verification for your Google account if it isn't on yet.
-   - Go to https://myaccount.google.com/apppasswords, create one named "Visa Media website", and copy the 16-letter code.
-   - This code only lets the site send mail from your Gmail. It is not your real password, and you can delete it any time.
+## 2. Connect the form to your Gmail (about 5 minutes)
+1. Go to https://script.google.com signed in to your Gmail, click New project.
+2. Delete what's there, paste the contents of gmail-form.gs, save.
+3. Deploy > New deployment > type: Web app. Execute as: Me. Who has access: Anyone. Deploy.
+4. Google asks you to allow the script to send email as you. Click through (Advanced > Go to project) and Allow.
+5. Copy the Web app URL (ends in /exec) and send it to Claude. It goes into FORM_URL in index.html.
 
-2. Put the site on Vercel (free)
-   - Sign up at https://vercel.com (sign in with GitHub or email).
-   - Click "Add New... > Project" and upload this folder, or push it to a GitHub repo and import that.
-
-3. Add two environment variables in Vercel (Project > Settings > Environment Variables)
-   - GMAIL_USER = hragminas@gmail.com
-   - GMAIL_APP_PASSWORD = the 16-letter code from step 1
-   Then redeploy.
-
-4. Test: fill in the form on the live site. The email arrives in your Gmail from yourself, with the subject "New enquiry from ...". Hit Reply to answer the person directly.
-
-Your address and code stay on Vercel's server. Neither appears on the public page.
-A hidden field catches most spam bots.
+Each enquiry arrives in your Gmail from yourself, subject "New enquiry from ...". Reply goes straight to the person.
+Your address isn't on the page; only the script URL is. A hidden field catches most spam bots.
