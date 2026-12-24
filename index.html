@@ -80,6 +80,10 @@ header .btn{min-height:44px;padding:.5em 1.2em;font-size:15px}
 .statsh p{opacity:.85;font-size:15px;margin:0}
 @media(max-width:900px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.sg{grid-template-columns:1fr}.st:nth-child(even){margin-top:0}}
+.reel{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:clamp(32px,5vw,56px) 0 0;background:rgba(255,255,255,.1);border-radius:32px;padding:clamp(20px,3vw,32px)}
+.reel video{width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;display:block}
+.reel h3{margin:0 0 .4em}.reel p{opacity:.85;font-size:15px;margin:0}
+@media(max-width:620px){.reel{grid-template-columns:1fr}.reel video{max-width:300px;margin:0 auto}}
 .topwave{display:block;width:100%;height:clamp(50px,7vw,110px);fill:var(--bg);transform:scaleY(-1);margin-top:-1px;background:var(--b1)}
 
 section.pad{padding-block:clamp(48px,7vw,100px)}
@@ -293,6 +297,10 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
    <div class="st"><div class="n">1,500</div><p>users in the first three months for Ampichap, a US visa applicant platform.</p></div>
    <div class="st"><div class="n">+20%</div><p>more visa applications in Q2 for Ampichap after our content and campaign work.</p></div>
   </div>
+  <figure class="reel">
+   <video src="interview-reel.mp4" poster="interview-reel.jpg" controls playsinline preload="none" aria-label="Interview reel"></video>
+   <figcaption><h3>In-person interview</h3><p>A reel we filmed for a US immigration law firm: their lawyer explains, on camera, how they turned family-based immigration processes into software.</p></figcaption>
+  </figure>
  </div>
 </section>
 <svg class="topwave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c240-50 480-60 720-20s480 70 720 30v40H0z"/></svg>
